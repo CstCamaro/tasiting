@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM-XSS Sample 2: location.search -> innerHTML</title>
+</head>
+<body>
+  <!-- DOM-XSS: location.search / URL params -> innerHTML -->
+  <div id="output"></div>
+  <script>
+    var params = new URLSearchParams(location.search);  // SOURCE: user-controlled
+    var payload = params.get('q') || '';
+    document.getElementById('output').innerHTML = payload;  // SINK
+  </script>
+</body>
+</html>
